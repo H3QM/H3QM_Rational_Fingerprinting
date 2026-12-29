@@ -76,7 +76,7 @@ b8dbb5803af5983f6ada42cbecbd5df3043378330f7e84504ba233b34cdef98a  UnifiedPGTLedg
 043d717294677bfac6c93b173bcfb5e425eb338dbb7d65b08526226b2a6bfe28  cap_verify_unified_pgt.py
 ```
 
-These hashes match verbatim the `anc/` ancillary suite accompanying the paper *"Machine-Checked Rational Fingerprinting for Effective Field Theories: Over-Constrained Consistency Verification in Lean 4"* (Cosmo Chou, H3QM Lab, 2026).
+These hashes match verbatim the `anc/` ancillary suite accompanying the paper *"Machine-Checked Rational Fingerprinting for Effective Field Theories: Over-Constrained Consistency Verification in Lean 4"* (Cosmo Chou, H3QM Lab, 2026; Paper DOI: [10.5281/zenodo.25756145](https://doi.org/10.5281/zenodo.25756145)).
 
 ---
 
