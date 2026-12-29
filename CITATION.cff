@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or formal proof ledger, please cite it as below."
+title: "H3QM_Rational_Fingerprinting: Machine-Checked Rational Fingerprinting for Effective Field Theories"
+version: 2.2.0
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/H3QM/H3QM_Rational_Fingerprinting"
+authors:
+  - family-names: Chou
+    given-names: Cosmo
+    affiliation: "H3QM Lab"
+    email: "cosmo@h3qm.org"
+    orcid: "https://orcid.org/0009-0006-5048-1406"
+keywords:
+  - Lean 4
+  - formal verification
+  - effective field theory
+  - Weyl trace anomaly
+  - black-hole logarithmic entropy
+  - rational fingerprinting
+  - mathematical software
+preferred-citation:
+  type: article
+  title: "Machine-Checked Rational Fingerprinting for Effective Field Theories: Over-Constrained Consistency Verification in Lean 4"
+  authors:
+    - family-names: Chou
+      given-names: Cosmo
+      affiliation: "H3QM Lab"
+      email: "cosmo@h3qm.org"
+      orcid: "https://orcid.org/0009-0006-5048-1406"
+  year: 2026

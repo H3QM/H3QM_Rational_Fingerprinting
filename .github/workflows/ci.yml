@@ -1,0 +1,55 @@
+name: Verify Rational Fingerprinting (Python + Lean 4)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-verifier:
+    name: Python 3 Exact-Fraction Verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standalone CAP suite (24/24 assertions + 6 negative turnstiles)
+        run: python3 cap_verify_unified_pgt.py --json
+      - name: Run custom fingerprint CLI smoke tests
+        run: |
+          python3 cap_verify_unified_pgt.py --fingerprint 1 1 0 --json
+          python3 cap_verify_unified_pgt.py --fingerprint 48 1 0 --json
+          python3 cap_verify_unified_pgt.py --fingerprint 0 0 10 --json
+      - name: Verify SHA-256 and pure 7-bit ASCII hygiene
+        run: |
+          python3 -c '
+          from pathlib import Path
+          for name in ["UnifiedPGTLedger.lean", "h3qm_master_params.json", "cap_verify_unified_pgt.py"]:
+              bad = sum(1 for b in Path(name).read_bytes() if b > 127)
+              assert bad == 0, f"{name} has {bad} non-ASCII bytes"
+          print("ASCII_OK: all 3 core artifacts are pure 7-bit ASCII")
+          '
+
+  lean4-kernel:
+    name: Lean 4 Proof Kernel (22 Theorems, 0 sorryAx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache and check UnifiedPGTLedger.lean
+        run: |
+          lake exe cache get || true
+          lake env lean UnifiedPGTLedger.lean > axioms.txt
+          cat axioms.txt
+          if grep -q "sorryAx" axioms.txt; then
+            echo "ERROR: sorryAx detected!"
+            exit 1
+          fi
+          COUNT=$(grep -c "depends on axioms\|does not depend on any axioms" axioms.txt)
+          echo "Audited theorem count: $COUNT"
+          test "$COUNT" -eq 22

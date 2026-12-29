@@ -1,0 +1,20 @@
+{
+  "model_name": "Minimal_Dark_Sector_1S_1V",
+  "description": "Worked BSM example: one massless real scalar (nS = 1) plus one dark Abelian vector (nV = 1), zero Dirac fermions (nF = 0). Run: python3 cap_verify_unified_pgt.py --fingerprint 1 1 0",
+  "species": {
+    "nS": "1",
+    "nV": "1",
+    "nF": "0"
+  },
+  "expected_exact_rationals": {
+    "c_log_schw_mat": "-2/15",
+    "c_log_ext_rn_mat": "-7/20",
+    "weyl_a": "7/40",
+    "weyl_c": "13/120",
+    "a_over_c": "21/13",
+    "hofman_maldacena_bounds_ok": true,
+    "delta_g_star": "3",
+    "delta_neff_late_thermal": "12/7"
+  },
+  "physics_note": "If both modes stay relativistic and thermally coupled at T ~ 1 MeV, Delta N_eff = 12/7 > 3/10 violates Planck 2018 + BAO (95% CL). The sector must therefore decouple well above the QCD phase transition or remain non-thermal."
+}
