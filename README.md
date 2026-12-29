@@ -1,6 +1,7 @@
 # H3QM_Rational_Fingerprinting
 
 [![Verify Rational Fingerprinting (Python + Lean 4)](https://github.com/H3QM/H3QM_Rational_Fingerprinting/actions/workflows/ci.yml/badge.svg)](https://github.com/H3QM/H3QM_Rational_Fingerprinting/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25746753.svg)](https://doi.org/10.5281/zenodo.25746753)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.35.0--rc2-purple.svg)](lean-toolchain)
 
